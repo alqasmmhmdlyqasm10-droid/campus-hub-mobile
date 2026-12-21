@@ -1,0 +1,19 @@
+# محمد علي محمد | Campus Hub 2.0
+الإعلانات والإشعارات
+
+هذه مسؤولية مقترحة. الشيت يحدد خمسة بحد أقصى إلى أن يوافق المعيد كتابة على السادس.
+
+## دورك في المناقشة
+اعرض العام والخاص، البحث والتصفية، قراءة التفاصيل وتحديث حالة القراءة والتنبيه أثناء فتح التطبيق.
+اشرح الرحلة من الزر عبر الـ ViewModel ثم Retrofit إلى مسار Express ثم SQLite، واستعرض حالة نجاح وأخرى لفشل الطلب.
+- الواجهة داخل app/src/main/java/edu/campus/hub وتشمل Announcements.kt، MainActivity.kt، CampusViewModel.kt.
+- راجع كذلك CampusViewModel.kt وNetwork.kt وMainActivity.kt وWidgets.kt.
+- الخادم server/announcements.mjs والملفات المشتركة server/common.mjs وserver/main.mjs.
+- الجداول announcements وreads وenrollment في server/schema.sql والبيانات في server/sample.sql.
+- الاختبار الأساسي server/tests/announcements.test.mjs والاختبار الإضافي في Upload/server/tests/extra-announcements.test.mjs.
+
+## واجب المراجعة والتنفيذ
+راجع أثر تعديل الإعلان على قراءة حسابين واختبر مرشّح المقرر بعد إلغاء التسجيل.
+سؤال تدريبي: هل ينفع طالب غير مسجل يقرأ الإعلان باستدعاء رابط التفاصيل؟ أين يُحسم القرار؟
+نفذ تغييراً فعلياً تفهمه واكتب ما غيّرته ولماذا. ملف الاختبار الإضافي مسودة مساعدة تم فحصها وليس دليلاً على مساهمتك. لا ترفع كوداً لم تفهمه ولم تراجعه.
+الملفات في Module-Reference مقتطفات من هيكل المصدر للاطلاع وليست مشروعاً مستقلاً. فك Reference-Source.zip للتشغيل الكامل. لا ترفع هذه النسخ المكررة إلى المستودع.

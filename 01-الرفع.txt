@@ -1,0 +1,24 @@
+صاحب المهمة المقترح: محمد علي محمد
+الفرع feature/announcements. استخدم حسابك بعد دعوة القائد. هذه مسؤولية مقترحة. الشيت يحدد خمسة بحد أقصى إلى أن يوافق المعيد كتابة على السادس.
+استبدل OWNER واسم المستودع الفعلي. استخدم GitHub الخاص بالفريق فقط.
+git clone https://github.com/OWNER/CampusHub-CS303.git
+cd CampusHub-CS303
+git switch -c feature/announcements
+من داخل الحزمة انسخ الملف Upload/server/tests/extra-announcements.test.mjs إلى server/tests/ بنفس الاسم. لا ترفع مجلد Upload نفسه. راجع الكود وعدّل الاختبار بنفسك وأضف ما نفذته.
+cd server
+npm ci --ignore-scripts --no-audit --no-fund
+node --test tests/announcements.test.mjs tests/extra-announcements.test.mjs
+npm test
+cd ..
+.\gradlew.bat :app:testStudentsReleaseUnitTest :app:testFacultyReleaseUnitTest :app:assembleStudentsRelease :app:assembleFacultyRelease
+اكتب نتائجك الفعلية في docs/announcements-review.md بعد ملء النموذج.
+git fetch origin
+git merge origin/main
+git status --short
+git add server/tests/extra-announcements.test.mjs docs/announcements-review.md
+git add -p
+git diff --cached
+أضف ملفاتك الجديدة بالاسم، وراجع تعارضات الملفات المشتركة وأعد الاختبارات. ثم استخدم وصفاً حقيقياً للتغييرات بدلاً من النص التالي.
+git commit -m "Describe what I changed and verified"
+git push -u origin feature/announcements
+افتح Pull Request يوضح التعديل وما اختبرته والقيود واطلب مراجعة كريم. لا ترفع أرشيفات أو مفاتيح أو بيانات. المطلوب مساهمة حقيقية أسبوعية على الأقل. سجّل أي مساعدة من الأدوات بصدق.
