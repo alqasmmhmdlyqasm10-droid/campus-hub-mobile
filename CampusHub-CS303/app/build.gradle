@@ -1,0 +1,43 @@
+plugins {
+ id 'com.android.application' version '8.13.2'
+ id 'org.jetbrains.kotlin.android' version '2.4.21'
+ id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
+ id 'com.google.devtools.ksp' version '2.3.16'
+}
+android {
+ namespace 'edu.campus.hub'
+ compileSdk 36
+ defaultConfig {
+  minSdk 24
+  targetSdk 34
+  versionCode 5
+  versionName '2.0'
+  buildConfigField 'String','BASE_URL','"http://192.168.137.1:18744/api/"'
+ }
+ flavorDimensions += 'audience'
+ productFlavors {
+  students { dimension 'audience'; applicationId 'edu.campus.classroom.cs303'; resValue 'string','app_name','Campus Students 2'; buildConfigField 'boolean','STAFF','false' }
+  faculty { dimension 'audience'; applicationId 'edu.campus.hotspot.cs303'; resValue 'string','app_name','Campus Faculty 2'; buildConfigField 'boolean','STAFF','true' }
+ }
+ buildFeatures { compose true; buildConfig true; resValues true }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+ implementation platform('androidx.compose:compose-bom:2025.06.01')
+ implementation 'androidx.compose.material3:material3'
+ implementation 'androidx.activity:activity-compose:1.10.1'
+ implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1'
+ implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.9.1'
+ implementation 'androidx.navigation:navigation-compose:2.9.3'
+ implementation 'androidx.room:room-runtime:2.8.4'
+ implementation 'androidx.room:room-ktx:2.8.4'
+ ksp 'androidx.room:room-compiler:2.8.4'
+ implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+ implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+ implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+ implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+ testImplementation 'junit:junit:4.13.2'
+}
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+

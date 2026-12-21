@@ -1,0 +1,16 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE roles(code TEXT PRIMARY KEY CHECK(code IN ('student','instructor','admin')));
+CREATE TABLE users(id INTEGER PRIMARY KEY,login TEXT UNIQUE COLLATE NOCASE NOT NULL,name TEXT NOT NULL,role TEXT NOT NULL REFERENCES roles(code),pass TEXT NOT NULL,active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)),revision INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE courses(id INTEGER PRIMARY KEY,code TEXT NOT NULL COLLATE NOCASE UNIQUE,title TEXT NOT NULL,teacher INTEGER NOT NULL REFERENCES users(id));
+CREATE TABLE enrollment(course INTEGER REFERENCES courses(id),student INTEGER REFERENCES users(id),PRIMARY KEY(course,student)) WITHOUT ROWID;
+CREATE TABLE slots(id INTEGER PRIMARY KEY,course INTEGER NOT NULL REFERENCES courses(id),day INTEGER NOT NULL CHECK(day BETWEEN 1 AND 7),start TEXT NOT NULL,finish TEXT NOT NULL,room TEXT NOT NULL,CHECK(start<finish),UNIQUE(course,day,start));
+CREATE TABLE grades(id INTEGER PRIMARY KEY,course INTEGER NOT NULL,student INTEGER NOT NULL,title TEXT NOT NULL,score REAL NOT NULL,total REAL NOT NULL CHECK(score>=0 AND total>0 AND score<=total),FOREIGN KEY(course,student) REFERENCES enrollment(course,student),UNIQUE(course,student,title));
+CREATE TABLE announcements(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,body TEXT NOT NULL,author INTEGER NOT NULL REFERENCES users(id),course INTEGER REFERENCES courses(id),created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE reads(announcement INTEGER REFERENCES announcements(id) ON DELETE CASCADE,student INTEGER REFERENCES users(id),PRIMARY KEY(announcement,student)) WITHOUT ROWID;
+CREATE TABLE events(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,body TEXT NOT NULL,place TEXT NOT NULL,starts TEXT NOT NULL);
+CREATE TABLE event_rsvps(event INTEGER REFERENCES events(id) ON DELETE CASCADE,student INTEGER REFERENCES users(id),going INTEGER NOT NULL CHECK(going IN(0,1)),PRIMARY KEY(event,student)) WITHOUT ROWID;
+CREATE TABLE materials(id INTEGER PRIMARY KEY,course INTEGER NOT NULL REFERENCES courses(id),title TEXT NOT NULL,url TEXT,filename TEXT,content BLOB,CHECK((url IS NOT NULL AND content IS NULL) OR (url IS NULL AND filename IS NOT NULL AND length(content) BETWEEN 1 AND 3145728)));
+CREATE TABLE posts(id INTEGER PRIMARY KEY,course INTEGER NOT NULL REFERENCES courses(id),author INTEGER NOT NULL REFERENCES users(id),body TEXT NOT NULL);
+CREATE INDEX enrollment_student ON enrollment(student);
+CREATE INDEX news_course ON announcements(course,id);
+CREATE INDEX resources_course ON materials(course);
